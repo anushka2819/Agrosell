@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: bhartix07-agro-api
+    name: agrosell-marketplace
     runtime: node
     plan: free
     buildCommand: npm ci && npm --prefix api ci && npm --prefix client ci --include=dev && npm run build
@@ -14,21 +14,13 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: FRONTEND_URL
-        value: https://bhartix07-agro-web.onrender.com
+        fromService:
+          type: web
+          name: agrosell-marketplace
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: AI_PROVIDER
+        value: gemini
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
         value: gemini-2.5-flash
-
-  - type: web
-    name: bhartix07-agro-web
-    runtime: static
-    buildCommand: npm --prefix client ci --include=dev && npm --prefix client run build
-    staticPublishPath: ./client/dist
-    envVars:
-      - key: VITE_API_URL
-        value: https://bhartix07-agro-api.onrender.com
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html

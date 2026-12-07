@@ -40,7 +40,10 @@ const {S3Client, PutObjectCommand} = require('@aws-sdk/client-s3');
 const clientDistPath = path.join(__dirname, '../client/dist');
 const mongoUrl = process.env.MONGO_URL;
 const jwtSecret = process.env.JWT_SECRET;
-const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:8000';
+const configuredFrontendUrl = process.env.FRONTEND_URL || 'http://localhost:8000';
+const frontendUrl = /^[a-z][a-z\d+.-]*:\/\//i.test(configuredFrontendUrl)
+  ? configuredFrontendUrl
+  : `https://${configuredFrontendUrl}`;
 const frontendOrigin = new URL(frontendUrl).origin;
 const frontendPort = new URL(frontendOrigin).port;
 const geminiApiKey = process.env.GEMINI_API_KEY;

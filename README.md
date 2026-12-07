@@ -46,46 +46,27 @@ then start the frontend and API together:
 npm run dev
 ```
 
-Set `STRIPE_SECRET_KEY` to enable payments; the API can run without it, but the
-payment endpoint will return a configuration error. Keep `.env` files private.
-Set `GEMINI_API_KEY` to enable the agricultural AI assistant.
+Keep `.env` files private. The chatbot defaults to local Ollama; install Ollama
+and run `ollama pull qwen3:1.7b` to enable it locally. The rest of the app can
+run without Ollama, but the chatbot will be unavailable. Stripe is optional and
+is not used by the current produce-order flow.
 
 ## Deploying to Render
 
-1. In Render, choose **New → Blueprint** and connect
-   `https://github.com/Bhartix07/agro`. Keep **Root Directory** blank: the
-   repository root contains `render.yaml` and the root `package.json`.
-2. Render reads `render.yaml` to create the API web service and static site.
-   The frontend build publishes `client/dist`; do not change the publish path
-   to `dist`.
-3. When prompted, set these private environment values on the API service:
-   - `MONGO_URL`: your MongoDB Atlas database connection URI.
-   - `GEMINI_API_KEY`: a key created in Google AI Studio. This is only used by
-     the API service; never put it in `client` variables, source files, or Git.
-   Render generates `JWT_SECRET`, and `GEMINI_MODEL` defaults to
-   `gemini-2.5-flash`.
-4. Ensure your MongoDB deployment permits connections from the Render API
-   service, following MongoDB Atlas network access guidance. Keep database
-   credentials private.
-5. The configured service URLs are
-   `https://bhartix07-agro-api.onrender.com` and
-   `https://bhartix07-agro-web.onrender.com`. If Render assigns different URLs,
-   update API `FRONTEND_URL` and frontend `VITE_API_URL`, then redeploy.
-6. `STRIPE_SECRET_KEY` is optional; add it privately to the API service only if
-   payments are enabled.
+1. In Render, choose **New → Blueprint** and connect your private GitHub
+   repository. Keep **Root Directory** blank; `render.yaml` is at the root.
+2. The Blueprint creates one free Node web service. It builds the React client
+   and serves it from the API, so both use the same URL.
+3. Add `MONGO_URL` as a private environment variable on the service, using a
+   separate MongoDB database for deployment. Make sure its network rules allow
+   Render to connect. Render generates `JWT_SECRET`.
+4. The deployed chatbot is set to Gemini. Add `GEMINI_API_KEY` privately in
+   Render to enable it; without a key, the marketplace can run but chat will
+   show as unavailable. Never put API keys in the client or Git.
+5. Uploaded photos currently live in `api/uploads`. Render's free filesystem
+   is temporary, so photos may be lost when the service restarts or redeploys.
+   Use persistent/object storage before relying on uploaded photos in
+   production.
 
-For one Render **Web Service** that serves both the React app and API at the
-same URL, use these service commands instead of the two-service Blueprint:
-
-```text
-Build Command: npm ci && npm --prefix api ci && npm --prefix client ci --include=dev && npm run build
-Start Command: npm start
-```
-
-Set `MONGO_URL`, `JWT_SECRET`, and `GEMINI_API_KEY` on that service. Leave
-`VITE_API_URL` unset for same-origin API requests, or set it to that service's
-own URL. The production client defaults API requests to the current origin.
-
-The API uses the local `api/uploads` folder for uploaded images. Render's
-default filesystem is temporary, so newly uploaded files are not guaranteed to
-persist across redeploys.
+The local Ollama URL (`127.0.0.1`) is only for running the model on the same
+computer as the API; it is not available from Render.
