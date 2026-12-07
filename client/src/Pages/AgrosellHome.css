@@ -796,6 +796,7 @@
   }
 
   .agrosell-signin {
+    display: none;
     min-height: 38px;
     padding-inline: 5px;
     font-size: 12px;
@@ -963,4 +964,47 @@
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
+}
+
+:root[data-theme='dark'] .agrosell-home {
+  --agro-ink: #e7eee8;
+  --agro-muted: #b5c2b8;
+  --agro-green: #a4d5ad;
+  --agro-deep: #173c2b;
+  --agro-lime: #d7ed9f;
+  --agro-paper: #101914;
+  --agro-line: #334238;
+}
+
+:root[data-theme='dark'] .agrosell-home .agrosell-brand {
+  color: #b9dfc2;
+}
+
+:root[data-theme='dark'] .agrosell-home .agrosell-nav a,
+:root[data-theme='dark'] .agrosell-home .agrosell-signin {
+  color: #c1cec4;
+}
+
+:root[data-theme='dark'] .agrosell-home .agrosell-header {
+  border-color: #334238;
+}
+
+:root[data-theme='dark'] .agrosell-home .agrosell-eyebrow,
+:root[data-theme='dark'] .agrosell-home .agrosell-proof-icon,
+:root[data-theme='dark'] .agrosell-home .agrosell-benefit-mark {
+  border-color: #3a4b3e;
+  background: #1b2820;
+  color: #b9dfc2;
+}
+
+:root[data-theme='dark'] .agrosell-home .agrosell-benefit-card,
+:root[data-theme='dark'] .agrosell-home .agrosell-harvest-card,
+:root[data-theme='dark'] .agrosell-home .agrosell-floating-note {
+  border-color: #3a4b3e;
+  background: rgba(25, 39, 29, .95);
+}
+
+:root[data-theme='dark'] .agrosell-home .agrosell-card-bottom,
+:root[data-theme='dark'] .agrosell-home .agrosell-step {
+  border-color: #3a4b3e;
 }

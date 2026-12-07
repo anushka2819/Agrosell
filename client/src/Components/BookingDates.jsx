@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import {differenceInCalendarDays, format} from "date-fns";
 
 export default function BookingDates({booking,className}) {
@@ -23,3 +24,11 @@ export default function BookingDates({booking,className}) {
     </div>
   );
 }
+
+BookingDates.propTypes = {
+  booking: PropTypes.shape({
+    checkIn: PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)]).isRequired,
+    checkOut: PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)]).isRequired,
+  }).isRequired,
+  className: PropTypes.string,
+};

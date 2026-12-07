@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import PropTypes from 'prop-types';
 import resets from '../../_resets.module.css';
 import GroupIcon from './GroupIcon.jsx'; // Assuming GroupIcon is a JSX component
 import classes from './Star_rate2.module.css';
@@ -16,5 +17,11 @@ const Star_rate2 = memo(function Star_rate2(props) {
 });
 
 // export default Star_rate2;
-const Memo = memo(Star_rate2);
-export { Memo as Star_rate2 };
+Star_rate2.propTypes = {
+  className: PropTypes.string,
+  classes: PropTypes.shape({
+    root: PropTypes.string,
+  }),
+};
+
+export { Star_rate2 };

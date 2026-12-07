@@ -1,7 +1,7 @@
 
 import './App.css'
 import './index.css'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import IndexPage from './Pages/IndexPage'
 import Login from './Pages/Login'
 import Layout from './Components/Layout'
@@ -15,7 +15,6 @@ import PlacePage from "./Pages/PlacePage";
 import BookingsPage from "./Pages/BookingsPage";
 import BookingPage from "./Pages/BookingPage";
 import Deliveryagent from './Pages/Deliveryagent'
-import Chooser from './Pages/Chooser'
 import Home from './Pages/AgrosellHome'
 import Helpline from './Pages/Helpline/Helpline'
 import { API_BASE_URL } from './api'
@@ -32,7 +31,7 @@ function App() {
 
         <Route path='/' element={<Layout />}>
           <Route path='/vendor' element={<IndexPage/>} />
-          <Route path='/chooser' element={<Chooser />} />
+          <Route path='/chooser' element={<Navigate to="/register" replace />} />
           <Route path='/login' element={<Login />} />
            <Route path='/register' element={<Register />} />
            <Route path='/account' element={<AccountPage />} />
@@ -42,7 +41,6 @@ function App() {
            <Route path="/account/places/:id" element={<PlacesFormPage />} />
 
            <Route path="/place/:id" element={<PlacePage />} />
-          <Route path="/account/bookings" element={<BookingsPage />} />
           <Route path="/account/bookings/:id" element={<BookingPage />} />
           <Route path="/delivery" element={<Deliveryagent />} />
           <Route path="/helpline" element={<Helpline />} />

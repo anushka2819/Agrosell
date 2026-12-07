@@ -14,24 +14,14 @@
 
 import { useContext, useState } from "react";
 import { UserContext } from "../UserContext.jsx";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import axios from "axios";
-import PlacesPage from "./PlacesPage";
 import AccountNav from "../Components/AccountNav.jsx";
-import BookingsPage from "./BookingsPage.jsx";
-import BookingPage from "./BookingPage.jsx";
-import DashBoard from "../Components/DashBoard.jsx";
-import ProfileCard from "../Components/ProfileCard.jsx";
-import FarmingAssistant from "../Components/FarmingAssistant.jsx";
+import "./Account.css";
 
 export default function AccountPage() {
   const [redirect, setRedirect] = useState(null);
   const { ready, user, setUser, profileError } = useContext(UserContext);
-  let { subpage } = useParams();
-  if (subpage === undefined) {
-    subpage = "profile";
-  }
-  const role = localStorage.getItem("role");
 
   async function logout() {
     await axios.post("/logout");
@@ -43,7 +33,7 @@ export default function AccountPage() {
     return "Loading...";
   }
 
-  if (profileError) {
+  if (profileError && !user) {
     return <p role="alert" className="p-4 text-red-700">{profileError}</p>;
   }
 
@@ -54,40 +44,58 @@ export default function AccountPage() {
   if (redirect) {
     return <Navigate to={redirect} />;
   }
+
+  const displayName = typeof user.name === "string" && user.name.trim()
+    ? user.name.trim()
+    : "Agrosell member";
+  const roleLabels = {
+    farmer: "Farmer",
+    vendor: "Vendor",
+    delivery: "Delivery agent",
+  };
+  const displayRole = roleLabels[user.role] || "Not specified";
+  const initials = displayName
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part.charAt(0))
+    .join("")
+    .toUpperCase();
+
   return (
-
-    <div>
+    <main className="account-profile">
       <AccountNav />
-      {/* <div></div> */}
-      <div class="flex items-center justify-center">
-  <div class="max-w-md rounded overflow-hidden shadow-lg w-full">
-    <div class="px-6 py-4">
-      <div class="font-bold text-xl mb-2">User Profile</div>
-      <div class="mb-4">
-        <p class="text-gray-700 text-base">User: <span class="font-bold">{user.name}</span></p>
-        <p class="text-gray-700 text-base">Email: <span class="font-bold">{user.email}</span></p>
-      </div>
-      <button onClick={logout} class="bg-teal-500 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded">
-        Logout
-      </button>
-    </div>
-  </div>
-</div>
-
-
-
-      {subpage === "profile" && (
-        <div>
-          {/* Logged in as {user.name} ({user.email})<br /> */}
-
-          <FarmingAssistant />
-          {role === "vendor" && <DashBoard />}
-         
+      <section className="account-profile-card" aria-labelledby="account-profile-title">
+        <div className="account-profile-heading">
+          <div className="account-profile-avatar" aria-hidden="true">{initials}</div>
+          <div>
+            <p className="account-profile-eyebrow">YOUR ACCOUNT</p>
+            <h1 id="account-profile-title">Profile</h1>
+            <p className="account-profile-intro">Your Agrosell account details.</p>
+          </div>
         </div>
-      )}
-      {subpage === "places" && <PlacesPage />}
-      {subpage === "account/bookings" && <BookingsPage />}
-      <BookingPage />
-    </div>
+
+        <div className="account-profile-details">
+          <div className="account-profile-detail">
+            <span>Full name</span>
+            <strong>{displayName}</strong>
+          </div>
+          <div className="account-profile-detail">
+            <span>Email address</span>
+            <strong>{user.email || "Not provided"}</strong>
+          </div>
+          <div className="account-profile-detail">
+            <span>Role</span>
+            <strong>{displayRole}</strong>
+          </div>
+        </div>
+
+        <div className="account-profile-footer">
+          <p>Signed in to Agrosell</p>
+          <button type="button" onClick={logout} className="account-profile-logout">
+            Log out
+          </button>
+        </div>
+      </section>
+    </main>
   );
 }

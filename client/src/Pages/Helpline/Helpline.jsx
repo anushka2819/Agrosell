@@ -3,7 +3,7 @@ import resets from '../_resets.module.css';
 import { Announcement3 } from './Announcement3/Announcement3';
 import classes from './Helpline.module.css';
 
-const Helpline = memo(function Helpline(props = {}) {
+const Helpline = memo(function Helpline() {
   return (
     <div className={`${resets.storybrainResets} ${classes.root}`}>
       <div className={classes.rectangle17929}></div>

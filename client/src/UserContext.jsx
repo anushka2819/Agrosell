@@ -1,12 +1,18 @@
-import {createContext, useEffect, useState} from "react";
+import {createContext, useCallback, useEffect, useState} from "react";
 import axios from "axios";
+import PropTypes from "prop-types";
 
 export const UserContext = createContext({});
 
 export function UserContextProvider({children}) {
-  const [user,setUser] = useState(null);
+  const [user,setUserState] = useState(null);
   const [ready,setReady] = useState(false);
   const [profileError,setProfileError] = useState('');
+  const setUser = useCallback((nextUser) => {
+    setUserState(nextUser);
+    setProfileError('');
+  }, []);
+
   useEffect(() => {
     let active = true;
     axios.get('/profile')
@@ -28,7 +34,7 @@ export function UserContextProvider({children}) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [setUser]);
   
   return (
     <UserContext.Provider value={{user,setUser,ready,profileError}}>
@@ -36,3 +42,7 @@ export function UserContextProvider({children}) {
     </UserContext.Provider>
   );
 }
+
+UserContextProvider.propTypes = {
+  children: PropTypes.node.isRequired,
+};

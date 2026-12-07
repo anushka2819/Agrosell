@@ -1,4 +1,3 @@
-import React from 'react';
 // import Navbar from './Navbar';
 import dashboardimg from '../assets/dashboardimg.jpeg';
 import Dashboardtab from './Dashboardtab';

@@ -1,0 +1,136 @@
+.settings-menu {
+  position: relative;
+  z-index: 1100;
+  flex: 0 0 auto;
+}
+
+.settings-menu-home-link {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  color: #536258;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.settings-menu-home-link:hover {
+  color: #245c3d;
+}
+
+.settings-menu-trigger {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 13px;
+  border: 1px solid #d5e0d8;
+  border-radius: 999px;
+  background: #fff;
+  color: #173a2b;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.settings-menu-trigger:hover {
+  background: #f3f7f4;
+}
+
+.settings-menu-trigger svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.settings-menu-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1200;
+  width: min(260px, calc(100vw - 24px));
+  padding: 8px;
+  border: 1px solid #dfe9e2;
+  border-radius: 14px;
+  background: #fff;
+  color: #173a2b;
+  box-shadow: 0 14px 36px #173a2b24;
+}
+
+.settings-menu-item {
+  display: flex;
+  width: 100%;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.settings-menu-item:hover,
+.settings-menu-item:focus-visible {
+  background: #f1f6f2;
+  outline: none;
+}
+
+.settings-menu-value {
+  color: #708077;
+  font-size: 12px;
+}
+
+.settings-menu-divider {
+  height: 1px;
+  margin: 6px 8px;
+  background: #e6ece8;
+}
+
+:root[data-theme='dark'] .settings-menu-trigger,
+:root[data-theme='dark'] .settings-menu-panel {
+  border-color: #3a4b3e;
+  background: #1b2820;
+  color: #edf5ef;
+}
+
+:root[data-theme='dark'] .settings-menu-home-link {
+  color: #c1cec4;
+}
+
+:root[data-theme='dark'] .settings-menu-home-link:hover {
+  color: #b9dfc2;
+}
+
+:root[data-theme='dark'] .settings-menu-trigger:hover,
+:root[data-theme='dark'] .settings-menu-item:hover,
+:root[data-theme='dark'] .settings-menu-item:focus-visible {
+  background: #2a3a2f;
+}
+
+:root[data-theme='dark'] .settings-menu-value {
+  color: #aab8ad;
+}
+
+:root[data-theme='dark'] .settings-menu-divider {
+  background: #3a4b3e;
+}
+
+@media (max-width: 640px) {
+  .settings-menu-trigger {
+    width: 42px;
+    padding: 0;
+  }
+
+  .settings-menu-label {
+    display: none;
+  }
+}

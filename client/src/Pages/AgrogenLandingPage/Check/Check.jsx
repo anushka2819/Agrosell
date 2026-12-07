@@ -4,7 +4,7 @@ import classes from './Check.module.css';
 import { VectorIcon } from './VectorIcon.jsx';
 
 /* @figmaId 1:71 */
-export const Check = memo(function Check(props = {}) {
+export const Check = memo(function Check() {
   return (
     <div className={`${resets.storybrainResets} ${classes.root}`}>
       <div className={classes.vector}>

@@ -1,5 +1,6 @@
 import {useState} from "react";
 import Image from "./Image.jsx";
+import PropTypes from "prop-types";
 
 export default function PlaceGallery({place}) {
 
@@ -18,8 +19,8 @@ export default function PlaceGallery({place}) {
               Close photos
             </button>
           </div>
-          {place?.photos?.length > 0 && place.photos.map(photo => (
-            <div className="ml-48">
+          {place?.photos?.length > 0 && place.photos.map((photo, index) => (
+            <div className="ml-48" key={`${photo}-${index}`}>
              
               <Image src={photo} className="w-96 h-96 ml-64 " alt=""/>
             </div>
@@ -70,3 +71,10 @@ export default function PlaceGallery({place}) {
     </div>
   );
 }
+
+PlaceGallery.propTypes = {
+  place: PropTypes.shape({
+    title: PropTypes.string,
+    photos: PropTypes.arrayOf(PropTypes.string),
+  }).isRequired,
+};

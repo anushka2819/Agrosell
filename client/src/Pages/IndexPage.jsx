@@ -1,12 +1,15 @@
-import {useEffect, useMemo, useState} from 'react';
+import {useContext, useEffect, useMemo, useState} from 'react';
 import axios from 'axios';
 import {Link} from 'react-router-dom';
 import Image from '../Components/Image.jsx';
+import {UserContext} from '../UserContext.jsx';
+import {getProductCategoryLabel, PRODUCT_CATEGORIES} from '../productCategories.js';
 import './Marketplace.css';
 
 export default function IndexPage() {
+  const {user, ready} = useContext(UserContext);
   const [places, setPlaces] = useState([]);
-  const [search, setSearch] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('all');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -15,7 +18,10 @@ export default function IndexPage() {
 
     axios.get('/places')
       .then(({data}) => {
-        if (active) setPlaces(Array.isArray(data) ? data : []);
+        if (!Array.isArray(data)) {
+          throw new Error('Marketplace response must be a list.');
+        }
+        if (active) setPlaces(data);
       })
       .catch((requestError) => {
         if (!active) return;
@@ -32,14 +38,12 @@ export default function IndexPage() {
   }, []);
 
   const filteredPlaces = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    if (!query) return places;
-
-    return places.filter((place) =>
-      [place.title, place.address, place.description]
-        .some((value) => typeof value === 'string' && value.toLowerCase().includes(query)),
-    );
-  }, [places, search]);
+    if (selectedCategory === 'all') return places;
+    return places.filter((place) => (place.category || 'other') === selectedCategory);
+  }, [places, selectedCategory]);
+  const selectedCategoryLabel = selectedCategory === 'all'
+    ? 'items'
+    : getProductCategoryLabel(selectedCategory).toLowerCase();
 
   return (
     <main className="marketplace-page">
@@ -51,63 +55,87 @@ export default function IndexPage() {
             Explore produce shared by farmers and connect directly with sellers.
           </p>
         </div>
-        <Link className="marketplace-action" to="/chooser">Join Agrosell</Link>
+        {ready && !user && (
+          <Link className="marketplace-action" to="/register">Join Agrosell</Link>
+        )}
       </header>
 
-      <label className="marketplace-search">
-        <span className="visually-hidden">Search produce or location</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <circle cx="10.8" cy="10.8" r="6.8" />
-          <path d="m16 16 5 5" />
-        </svg>
-        <input
-          type="search"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search produce or location"
-        />
-      </label>
+      <nav className="marketplace-categories" aria-label="Product categories">
+        <button
+          type="button"
+          className={`marketplace-category${selectedCategory === 'all' ? ' marketplace-category--active' : ''}`}
+          aria-pressed={selectedCategory === 'all'}
+          onClick={() => setSelectedCategory('all')}
+        >
+          All items
+        </button>
+        {PRODUCT_CATEGORIES.map((category) => (
+          <button
+            type="button"
+            className={`marketplace-category${selectedCategory === category.value ? ' marketplace-category--active' : ''}`}
+            aria-pressed={selectedCategory === category.value}
+            key={category.value}
+            onClick={() => setSelectedCategory(category.value)}
+          >
+            {category.label}
+          </button>
+        ))}
+      </nav>
 
       {loading && <p className="marketplace-message" role="status">Loading marketplace…</p>}
       {!loading && error && <p className="marketplace-message marketplace-message--error" role="alert">{error}</p>}
       {!loading && !error && filteredPlaces.length === 0 && (
         <section className="marketplace-empty">
           <span className="marketplace-empty-icon" aria-hidden="true">🌱</span>
-          <h2>{places.length ? 'No matching produce yet' : 'The marketplace is getting ready'}</h2>
+          <h2>{places.length === 0 ? 'No produce listed yet' : `No ${selectedCategoryLabel} listed yet`}</h2>
           <p>
-            {places.length
-              ? 'Try another search to find available produce.'
-              : 'There are no listings yet. Check back soon, or join Agrosell to share your produce.'}
+            {places.length === 0
+              ? 'Farmer listings will appear here as soon as they are published.'
+              : 'Try another product type, or view all available produce.'}
           </p>
-          {search && places.length > 0 ? (
-            <button type="button" className="marketplace-action marketplace-clear" onClick={() => setSearch('')}>
-              Clear search
+          {places.length === 0 && user?.role === 'farmer' ? (
+            <Link className="marketplace-action" to="/account/places/new">List your produce</Link>
+          ) : places.length > 0 && selectedCategory !== 'all' ? (
+            <button type="button" className="marketplace-action marketplace-clear" onClick={() => setSelectedCategory('all')}>
+              View all items
             </button>
-          ) : (
-            <Link className="marketplace-action" to="/chooser">Get started</Link>
-          )}
+          ) : null}
         </section>
+      )}
+
+      {!loading && !error && selectedCategory !== 'all' && filteredPlaces.length > 0 && (
+        <p className="marketplace-results-count" role="status">
+          {filteredPlaces.length} {filteredPlaces.length === 1 ? 'listing' : 'listings'} found
+        </p>
       )}
 
       {!loading && !error && filteredPlaces.length > 0 && (
         <section className="marketplace-grid" aria-label="Available produce">
-          {filteredPlaces.map((place) => (
-            <Link className="marketplace-card" to={`/place/${place._id}`} key={place._id}>
-              {place.photos?.[0] ? (
-                <Image className="marketplace-card-image" src={place.photos[0]} alt={place.title || 'Produce'} />
-              ) : (
-                <div className="marketplace-card-placeholder" aria-hidden="true">🌾</div>
-              )}
-              <div className="marketplace-card-content">
-                <div className="marketplace-card-title">
-                  <h2>{place.title || 'Fresh produce'}</h2>
-                  {place.price != null && <span>₹{place.price}<small> / kg</small></span>}
+          {filteredPlaces.map((place) => {
+            return (
+              <Link className="marketplace-card" to={`/place/${place._id}`} key={place._id}>
+                <div className="marketplace-card-media">
+                  {place.photos?.[0] ? (
+                    <Image className="marketplace-card-image" src={place.photos[0]} alt={place.title || 'Produce'} />
+                  ) : (
+                    <div className="marketplace-card-placeholder" aria-hidden="true">🌱</div>
+                  )}
                 </div>
-                {place.address && <p className="marketplace-card-location">{place.address}</p>}
-                {place.description && <p className="marketplace-card-description">{place.description}</p>}
-              </div>
-            </Link>
-          ))}
+                <div className="marketplace-card-content">
+                  <span className="marketplace-card-category">{getProductCategoryLabel(place.category)}</span>
+                  <div className="marketplace-card-title">
+                    <h2>{place.title || 'Fresh produce'}</h2>
+                    {place.price != null && <span>₹{place.price}<small> / kg</small></span>}
+                  </div>
+                  {place.address && <p className="marketplace-card-location">{place.address}</p>}
+                  {(place.quantityAvailable ?? place.maxGuests) != null && (
+                    <p className="marketplace-card-stock">{place.quantityAvailable ?? place.maxGuests} kg available</p>
+                  )}
+                  {place.description && <p className="marketplace-card-description">{place.description}</p>}
+                </div>
+              </Link>
+            );
+          })}
         </section>
       )}
     </main>

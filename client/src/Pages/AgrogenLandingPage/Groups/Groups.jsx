@@ -4,7 +4,7 @@ import { GroupIcon } from './GroupIcon.jsx';
 import classes from './Groups.module.css';
 
 /* @figmaId 1:97 */
-const Groups = memo(function Groups(props = {}) {
+const Groups = memo(function Groups() {
   return (
     <div className={`${resets.storybrainResets} ${classes.root}`}>
       <div className={classes.group}>

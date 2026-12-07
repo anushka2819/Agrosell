@@ -19,15 +19,35 @@ html{
 }
 
 .language-toolbar{
+    position:fixed;
+    top:72px;
+    right:max(16px, calc((100vw - 1160px) / 2));
+    z-index:1300;
     display:flex;
-    justify-content:flex-end;
+    justify-content:space-between;
     align-items:center;
     gap:10px;
-    min-height:36px;
-    padding:4px max(24px, calc((100vw - 1160px) / 2));
-    background:#f4f5ef;
+    min-width:260px;
+    min-height:48px;
+    padding:8px 12px;
+    border:1px solid #dfe9e2;
+    border-radius:12px;
+    background:#fff;
     color:#59665d;
-    font-size:11px;
+    font-size:12px;
+    box-shadow:0 14px 36px #173a2b24;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:translateY(-6px);
+    transition:opacity .15s ease, transform .15s ease, visibility .15s ease;
+}
+
+.language-toolbar.language-toolbar-open{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:translateY(0);
 }
 
 #google_translate_element{
@@ -73,4 +93,69 @@ width:50%;
     border-color: #007bff; /* Change border color on focus */
     box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); /* Add box shadow on focus */
   }
+
+:root[data-theme='dark'] {
+    color-scheme:dark;
+    background:#101914;
+    color:#e7eee8;
+}
+
+:root[data-theme='dark'] body {
+    background:#101914;
+    color:#e7eee8;
+}
+
+:root[data-theme='dark'] .bg-white,
+:root[data-theme='dark'] .bg-gray-50 {
+    background-color:#1b2820;
+}
+
+:root[data-theme='dark'] .bg-gray-100,
+:root[data-theme='dark'] .bg-gray-200,
+:root[data-theme='dark'] .bg-gray-300 {
+    background-color:#2a3a2f;
+}
+
+:root[data-theme='dark'] .text-black,
+:root[data-theme='dark'] .text-gray-900,
+:root[data-theme='dark'] .text-gray-800,
+:root[data-theme='dark'] .text-gray-700,
+:root[data-theme='dark'] .text-gray-600 {
+    color:#e7eee8;
+}
+
+:root[data-theme='dark'] .text-gray-500,
+:root[data-theme='dark'] .text-gray-400 {
+    color:#b5c2b8;
+}
+
+:root[data-theme='dark'] .border-gray-100,
+:root[data-theme='dark'] .border-gray-200,
+:root[data-theme='dark'] .border-gray-300,
+:root[data-theme='dark'] .border-gray-400 {
+    border-color:#435348;
+}
+
+:root[data-theme='dark'] input,
+:root[data-theme='dark'] textarea,
+:root[data-theme='dark'] select {
+    border-color:#435348;
+    background-color:#1b2820;
+    color:#e7eee8;
+}
+
+:root[data-theme='dark'] .language-toolbar {
+    border-color:#3a4b3e;
+    background:#1b2820;
+    color:#e7eee8;
+}
+
+@media (max-width:600px) {
+    .language-toolbar {
+        top:64px;
+        right:12px;
+        left:12px;
+        min-width:0;
+    }
+}
   

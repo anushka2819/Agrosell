@@ -19,7 +19,7 @@ import { Star_rate2 } from './Star_rate2/Star_rate2';
 import { Star_rate } from './Star_rate/Star_rate';
 import { VectorIcon } from './VectorIcon.jsx';
 
- const AgriVistaFarmsLandingPage = memo(function AgriVistaFarmsLandingPage(props) {
+ const AgriVistaFarmsLandingPage = memo(function AgriVistaFarmsLandingPage() {
   return (
     <div>
     <div className={`${resets.storybrainResets} ${classes.root}`}  >

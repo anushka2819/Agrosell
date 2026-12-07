@@ -9,32 +9,24 @@ import "./AuthForms.css";
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [redirect, setRedirect] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [error, setError] = useState('');
   const {setUser} = useContext(UserContext);
   const location = useLocation();
-  const role = location.state?.role || localStorage.getItem('role');
   async function handleLoginSubmit(ev) {
     ev.preventDefault();
+    setError('');
     try {
-      const {data} = await axios.post('/login', {email,password} );
+      const {data} = await axios.post('/login', {email,password});
       setUser(data);
-      alert('Login successful');
-      setRedirect(true);
+      setLoggedIn(true);
     } catch (e) {
-      alert('Login failed');
+      setError(e.response?.data?.error || 'Login failed. Please try again.');
     }
   }
 
-  if (redirect) {
-    if(role==='vendor')
-    {
-      return <Navigate to={'/vendor'} />
-    }
-    else if(role==='farmer')
-    {
-      return <Navigate to={'/account'} />
-    }
-    return <Navigate to={role === 'delivery' ? '/delivery' : '/account'} />
+  if (loggedIn) {
+    return <Navigate to="/" replace />;
   }
 
   return (
@@ -56,8 +48,9 @@ export default function LoginPage() {
                  value={password}
                  onChange={ev => setPassword(ev.target.value)} />
           <button className="primary auth-submit" type="submit">Login</button>
+          {error && <p className="mt-3 text-center text-red-600" role="alert">{error}</p>}
           <div className="auth-form-footer text-gray-500">
-            Don't have an account yet? <Link className="underline text-black" to={'/register'}>Register now</Link>
+            Don&apos;t have an account yet? <Link className="underline text-black" to={'/register'}>Register now</Link>
           </div>
         </form>
       </div>

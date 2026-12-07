@@ -1,5 +1,3 @@
-import { memo } from 'react';
-
 const GroupIcon = (props) => (
   <svg preserveAspectRatio='none' viewBox='0 0 80 80' fill='none' xmlns='http://www.w3.org/2000/svg' {...props}>
     <path

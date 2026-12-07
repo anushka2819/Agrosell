@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { UserContext } from '../UserContext.jsx';
 import FarmingAssistant from '../Components/FarmingAssistant.jsx';
+import SettingsMenu from '../Components/SettingsMenu.jsx';
 import wheat from '../assets/w.png';
 import './AgrosellHome.css';
 
@@ -24,13 +25,19 @@ const benefits = [
 ];
 
 const steps = [
-  ['01', 'Create your account', 'Choose the role that fits you and set up your Agrosell profile.'],
+  ['01', 'Create your account', 'Set up your profile to join the Agrosell community.'],
   ['02', 'Connect and trade', 'Find the people, produce and opportunities you need.'],
   ['03', 'Grow together', 'Build lasting connections across your local food community.'],
 ];
 
+const roleLabels = {
+  farmer: 'Farmer',
+  vendor: 'Vendor',
+  delivery: 'Delivery agent',
+};
+
 export default function AgrosellHome() {
-  const { user } = useContext(UserContext);
+  const { user, ready } = useContext(UserContext);
 
   return (
     <main className="agrosell-home">
@@ -49,12 +56,17 @@ export default function AgrosellHome() {
         </nav>
 
         <div className="agrosell-header-actions">
-          <Link className="agrosell-signin" to={user ? '/account' : '/login'}>
-            {user ? 'My account' : 'Log in'}
-          </Link>
-          <Link className="agrosell-button agrosell-button--small" to="/chooser">
-            Get started
-          </Link>
+          {user ? (
+            <span className="agrosell-signin">{roleLabels[user.role] || 'Member'}</span>
+          ) : ready && (
+            <>
+              <Link className="agrosell-signin" to="/login">Log in</Link>
+              <Link className="agrosell-button agrosell-button--small" to="/register">
+                Get started
+              </Link>
+            </>
+          )}
+          <SettingsMenu />
         </div>
       </header>
 
@@ -75,9 +87,11 @@ export default function AgrosellHome() {
             <Link className="agrosell-button" to="/vendor">
               Explore marketplace <span aria-hidden="true">→</span>
             </Link>
-            <Link className="agrosell-text-link" to="/chooser">
-              Join Agrosell <span aria-hidden="true">↗</span>
-            </Link>
+            {ready && !user && (
+              <Link className="agrosell-text-link" to="/register">
+                Join Agrosell <span aria-hidden="true">↗</span>
+              </Link>
+            )}
           </div>
           <div className="agrosell-proof">
             <span className="agrosell-proof-icon" aria-hidden="true">✓</span>
@@ -163,9 +177,15 @@ export default function AgrosellHome() {
           <h2>Let’s grow something good.</h2>
           <p>Join the Agrosell community and find your place in the journey.</p>
         </div>
-        <Link className="agrosell-button agrosell-button--light" to="/chooser">
-          Find your place <span aria-hidden="true">→</span>
-        </Link>
+        {user ? (
+          <Link className="agrosell-button agrosell-button--light" to="/vendor">
+            Explore marketplace <span aria-hidden="true">→</span>
+          </Link>
+        ) : ready && (
+          <Link className="agrosell-button agrosell-button--light" to="/register">
+            Find your place <span aria-hidden="true">→</span>
+          </Link>
+        )}
       </section>
 
       <footer className="agrosell-footer">

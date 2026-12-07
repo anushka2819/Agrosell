@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { API_BASE_URL } from '../api';
 
 export default function Image({src, className, ...rest}) {
@@ -7,3 +8,8 @@ export default function Image({src, className, ...rest}) {
 
   return <img {...rest} src={imageSrc} className={className} />;
 }
+
+Image.propTypes = {
+  src: PropTypes.string,
+  className: PropTypes.string,
+};

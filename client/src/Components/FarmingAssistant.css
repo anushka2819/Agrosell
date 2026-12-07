@@ -197,6 +197,48 @@
   clip-path: inset(50%);
 }
 
+:root[data-theme='dark'] .support-page {
+  color: #e7eee8;
+}
+
+:root[data-theme='dark'] .support-heading > p:last-child,
+:root[data-theme='dark'] .chat-card-header p,
+:root[data-theme='dark'] .chat-disclaimer {
+  color: #b5c2b8;
+}
+
+:root[data-theme='dark'] .chat-card {
+  border-color: #3a4b3e;
+  background: #1b2820;
+}
+
+:root[data-theme='dark'] .chat-card-header {
+  border-color: #3a4b3e;
+}
+
+:root[data-theme='dark'] .chat-avatar {
+  background: #2a3a2f;
+}
+
+:root[data-theme='dark'] .chat-status {
+  color: #b9dfc2;
+}
+
+:root[data-theme='dark'] .chat-messages {
+  background: #121b15;
+}
+
+:root[data-theme='dark'] .chat-message-assistant {
+  border-color: #3a4b3e;
+  background: #1b2820;
+}
+
+:root[data-theme='dark'] .chat-form textarea {
+  border-color: #435348;
+  background: #1b2820;
+  color: #e7eee8;
+}
+
 @media (max-width: 600px) {
   .support-page {
     margin-top: 20px;
